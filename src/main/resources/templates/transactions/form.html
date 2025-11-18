@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit ? 'Editar Transação' : 'Nova Transação'}">Transação - Goals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/}">
+                <i class="bi bi-piggy-bank-fill"></i> Goals
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">
+                            <i class="bi bi-house-door"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/transactions}">
+                            <i class="bi bi-arrow-left-right"></i> Transações
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/categories}">
+                            <i class="bi bi-tags"></i> Categorias
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/goals}">
+                            <i class="bi bi-trophy"></i> Metas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/users}">
+                            <i class="bi bi-people"></i> Usuários
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 th:text="${isEdit ? 'Editar Transação' : 'Nova Transação'}">
+                            <i class="bi bi-arrow-left-right"></i> Transação
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="${isEdit ? '/transactions/' + transactionId : '/transactions'}" 
+                              th:object="${transaction}" method="post">
+                            
+                            <div class="mb-3">
+                                <label for="userId" class="form-label">Usuário *</label>
+                                <select class="form-select" id="userId" th:field="*{userId}" required>
+                                    <option value="">Selecione...</option>
+                                    <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.name}"></option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('userId')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{userId}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="type" class="form-label">Tipo *</label>
+                                <select class="form-select" id="type" th:field="*{type}" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="INCOME">Receita</option>
+                                    <option value="EXPENSE">Despesa</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('type')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{type}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="value" class="form-label">Valor *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">R$</span>
+                                    <input type="number" class="form-control" id="value" 
+                                           th:field="*{value}" step="0.01" min="0.01" placeholder="0.00" required>
+                                </div>
+                                <div th:if="${#fields.hasErrors('value')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{value}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Descrição *</label>
+                                <input type="text" class="form-control" id="description" th:field="*{description}" 
+                                       placeholder="Ex: Pagamento de conta, Salário mensal" required>
+                                <div th:if="${#fields.hasErrors('description')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{description}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="categoryId" class="form-label">Categoria</label>
+                                <select class="form-select" id="categoryId" th:field="*{categoryId}">
+                                    <option value="">Nenhuma</option>
+                                    <option th:each="category : ${categories}" th:value="${category.id}" 
+                                            th:text="${category.name + ' (' + (category.type == 'INCOME' ? 'Receita' : 'Despesa') + ')'}"></option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('categoryId')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{categoryId}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="merchant" class="form-label">Estabelecimento</label>
+                                <input type="text" class="form-control" id="merchant" th:field="*{merchant}" 
+                                       placeholder="Ex: Supermercado ABC, Restaurante XYZ">
+                                <div th:if="${#fields.hasErrors('merchant')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{merchant}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="transactionDate" class="form-label">Data da Transação *</label>
+                                <input type="date" class="form-control" id="transactionDate" th:field="*{transactionDate}" required>
+                                <div th:if="${#fields.hasErrors('transactionDate')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{transactionDate}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="goalId" class="form-label">Meta Relacionada (opcional)</label>
+                                <select class="form-select" id="goalId" th:field="*{goalId}">
+                                    <option value="">Nenhuma</option>
+                                    <option th:each="goal : ${goals}" th:value="${goal.id}" 
+                                            th:text="${goal.title + ' (' + goal.type + ')'}"></option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('goalId')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{goalId}"></span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <a th:href="@{/transactions}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Voltar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save"></i> Salvar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">© 2025 Goals - Sistema de Gestão Financeira</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

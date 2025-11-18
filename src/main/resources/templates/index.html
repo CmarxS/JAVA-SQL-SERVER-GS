@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Goals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .stat-card { border-left: 4px solid; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .stat-card.blue { border-left-color: #6366f1; }
+        .stat-card.green { border-left-color: #10b981; }
+        .stat-card.red { border-left-color: #ef4444; }
+        .stat-card.cyan { border-left-color: #06b6d4; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/dashboard">
+                <i class="bi bi-piggy-bank-fill"></i> Goals
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/users">
+                            <i class="bi bi-people"></i> Usuários
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/categories">
+                            <i class="bi bi-tags"></i> Categorias
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/goals">
+                            <i class="bi bi-trophy"></i> Metas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/transactions">
+                            <i class="bi bi-arrow-left-right"></i> Transações
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <form action="/auth/logout" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-link nav-link">
+                                <i class="bi bi-box-arrow-right"></i> Sair
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <h2 class="mb-4">Dashboard - Goals</h2>
+
+        <!-- Resumo das Entidades -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-muted mb-1">Usuários</h6>
+                                <h3 class="mb-0" th:text="${totalUsers}">0</h3>
+                            </div>
+                            <div class="text-primary" style="font-size: 2rem;">
+                                <i class="bi bi-people"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stat-card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-muted mb-1">Categorias</h6>
+                                <h3 class="mb-0" th:text="${totalCategories}">0</h3>
+                            </div>
+                            <div class="text-success" style="font-size: 2rem;">
+                                <i class="bi bi-tags"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stat-card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-muted mb-1">Metas</h6>
+                                <h3 class="mb-0" th:text="${totalGoals}">0</h3>
+                            </div>
+                            <div class="text-warning" style="font-size: 2rem;">
+                                <i class="bi bi-trophy"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stat-card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-muted mb-1">Transações</h6>
+                                <h3 class="mb-0" th:text="${totalTransactions}">0</h3>
+                            </div>
+                            <div class="text-info" style="font-size: 2rem;">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bem-vindo -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Bem-vindo ao Goals</h5>
+                <p class="text-muted mb-4">Sistema de Gestão Financeira - Gerencie suas finanças pessoais de forma inteligente.</p>
+                
+                <h6 class="mb-3">Comece agora:</h6>
+                <div class="row g-2">
+                    <div class="col-md-3 col-6">
+                        <a href="/users" class="btn btn-primary w-100">
+                            <i class="bi bi-people"></i> Gerenciar Usuários
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <a href="/categories" class="btn btn-success w-100">
+                            <i class="bi bi-tags"></i> Gerenciar Categorias
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <a href="/goals" class="btn btn-warning w-100">
+                            <i class="bi bi-trophy"></i> Gerenciar Metas
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <a href="/transactions" class="btn btn-info w-100">
+                            <i class="bi bi-arrow-left-right"></i> Gerenciar Transações
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estatísticas Financeiras -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card stat-card blue border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-muted mb-1"><i class="bi bi-wallet2"></i> Saldo Total</h6>
+                                <h3 class="mb-0" th:text="'R$ ' + ${#numbers.formatDecimal(totalBalance, 1, 2)}">R$ 0,00</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card green border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-muted mb-1"><i class="bi bi-arrow-down-circle"></i> Receitas</h6>
+                                <h3 class="mb-0 text-success" th:text="'R$ ' + ${#numbers.formatDecimal(totalIncome, 1, 2)}">R$ 0,00</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card red border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <h6 class="text-muted mb-1"><i class="bi bi-arrow-up-circle"></i> Despesas</h6>
+                                <h3 class="mb-0 text-danger" th:text="'R$ ' + ${#numbers.formatDecimal(totalExpense, 1, 2)}">R$ 0,00</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metas Ativas -->
+        <div class="card stat-card cyan border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="text-muted mb-1"><i class="bi bi-target"></i> Metas Ativas</h6>
+                        <h3 class="mb-0" th:text="${activeGoals}">0</h3>
+                    </div>
+                    <div class="text-info" style="font-size: 2rem;">
+                        <i class="bi bi-check2-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações Rápidas -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-lightning-charge"></i> Ações Rápidas</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-md-3 col-6">
+                        <a href="/transactions/new" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-plus-circle"></i> Nova Transação
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <a href="/categories/new" class="btn btn-outline-success w-100">
+                            <i class="bi bi-plus-circle"></i> Nova Categoria
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <a href="/goals/new" class="btn btn-outline-warning w-100">
+                            <i class="bi bi-plus-circle"></i> Nova Meta
+                        </a>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <a href="/users/new" class="btn btn-outline-info w-100">
+                            <i class="bi bi-person-plus"></i> Novo Usuário
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Últimas Transações -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-clock-history"></i> Últimas Transações</h6>
+            </div>
+            <div class="card-body">
+                <div th:if="${#lists.isEmpty(recentTransactions)}" class="text-center text-muted py-4">
+                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                    <p class="mt-2">Nenhuma transação encontrada</p>
+                </div>
+                <div th:if="${!#lists.isEmpty(recentTransactions)}" class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>DATA</th>
+                                <th>DESCRIÇÃO</th>
+                                <th>CATEGORIA</th>
+                                <th>TIPO</th>
+                                <th>VALOR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="transaction : ${recentTransactions}">
+                                <td th:text="${#temporals.format(transaction.transactionDate, 'dd/MM/yyyy')}">15/11/2025</td>
+                                <td th:text="${transaction.description}">Descrição</td>
+                                <td>
+                                    <span th:if="${transaction.categoryName != null}" th:text="${transaction.categoryName}" class="badge bg-secondary">Categoria</span>
+                                    <span th:if="${transaction.categoryName == null}" class="text-muted">-</span>
+                                </td>
+                                <td>
+                                    <span th:if="${transaction.type == 'INCOME'}" class="badge bg-success">
+                                        <i class="bi bi-arrow-down-circle"></i> Receita
+                                    </span>
+                                    <span th:if="${transaction.type == 'EXPENSE'}" class="badge bg-danger">
+                                        <i class="bi bi-arrow-up-circle"></i> Despesa
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong th:class="${transaction.type == 'INCOME' ? 'text-success' : 'text-danger'}"
+                                            th:text="'R$ ' + ${#numbers.formatDecimal(transaction.value, 1, 2)}">R$ 0,00</strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <p class="text-muted mb-0">© 2025 Goals - Sistema de Gestão Financeira</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit ? 'Editar Categoria' : 'Nova Categoria'}">Categoria - Goals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/}">
+                <i class="bi bi-piggy-bank-fill"></i> Goals
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">
+                            <i class="bi bi-house-door"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/transactions}">
+                            <i class="bi bi-arrow-left-right"></i> Transações
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/categories}">
+                            <i class="bi bi-tags"></i> Categorias
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/goals}">
+                            <i class="bi bi-trophy"></i> Metas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/users}">
+                            <i class="bi bi-people"></i> Usuários
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 th:text="${isEdit ? 'Editar Categoria' : 'Nova Categoria'}">
+                            <i class="bi bi-tags"></i> Categoria
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="${isEdit ? '/categories/' + categoryId : '/categories'}" 
+                              th:object="${category}" method="post">
+                            
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nome *</label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}" 
+                                       placeholder="Ex: Alimentação, Salário, Transporte" required>
+                                <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{name}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="type" class="form-label">Tipo *</label>
+                                <select class="form-select" id="type" th:field="*{type}" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="INCOME">Receita</option>
+                                    <option value="EXPENSE">Despesa</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('type')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{type}"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="monthlyLimit" class="form-label">Limite Mensal (opcional)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">R$</span>
+                                    <input type="number" class="form-control" id="monthlyLimit" 
+                                           th:field="*{monthlyLimit}" step="0.01" min="0" 
+                                           placeholder="0.00">
+                                </div>
+                                <div class="form-text">
+                                    Define um limite de gastos mensais para esta categoria (apenas para despesas)
+                                </div>
+                                <div th:if="${#fields.hasErrors('monthlyLimit')}" class="invalid-feedback d-block">
+                                    <span th:errors="*{monthlyLimit}"></span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <a th:href="@{/categories}" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Voltar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save"></i> Salvar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">© 2025 Goals - Sistema de Gestão Financeira</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
